@@ -1,22 +1,23 @@
 import './NavLinks.css';
+import { NavLink } from 'react-router-dom';
+
 const links = [
-  { label: 'Home', href: '#home' },
-  { label: 'Explore', href: '#recipes' },
-  { label: 'Help', href: '#footer' },
+  { label: 'Home', to: '/' },
+  { label: 'Explore', to: '/recipes' },
+  { label: 'Help', to: '/footer' },
 ];
 
 export default function NavLinks({ onNavigate }) {
   return (
     <nav className="main-nav" aria-label="Main navigation">
-      {links.map((link, index) => (
-        <a
-          className={index === 0 ? 'is-active' : undefined}
-          href={link.href}
+      {links.map((link) => (
+        <NavLink
+          to={link.to}
           key={link.label}
           onClick={onNavigate}
         >
           {link.label}
-        </a>
+        </NavLink>
       ))}
     </nav>
   );

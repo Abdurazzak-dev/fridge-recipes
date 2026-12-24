@@ -2,6 +2,7 @@ import './Header.css';
 import { useState } from 'react';
 import Logo from './Logo';
 import NavLinks from './NavLinks';
+import { Link } from 'react-router-dom';
 import SearchBar from '../search/SearchBar';
 import MenuButton from './MenuButton'
 
@@ -12,9 +13,9 @@ function Header({ onSearch, categories}) {
     <header className="site-header" id="home">
       <div className="header-brand">
         <MenuButton isOpen={menuOpen} onToggle={() => setMenuOpen((open) => !open)} />
-        <a className="brand-link" href="#home" aria-label="Cookpal home">
+        <Link className="brand-link" to="/" aria-label="Cookpal home">
           <Logo size='medium' variant='light'/>
-        </a>
+        </Link>
       </div>
       <SearchBar onSearch={onSearch} categories={categories}/>
       <div className={`header-navigation${menuOpen ? ' is-open' : ''}`}>
