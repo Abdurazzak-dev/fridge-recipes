@@ -1,0 +1,11 @@
+@media (min-width: 820px) {
+  #menu-icon{
+    display: none;
+  }
+}
+
+.menu-toggle img {
+  display: block;
+  width: 25px;
+  height: 25px;
+}

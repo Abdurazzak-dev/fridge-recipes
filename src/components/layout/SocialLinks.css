@@ -1,0 +1,12 @@
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-links a,
+.social-links img {
+  width: 28px;
+  height: 28px;
+  display: block;
+}

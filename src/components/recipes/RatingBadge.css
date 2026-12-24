@@ -1,0 +1,13 @@
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  color: #989185;
+  font-size: 11px;
+}
+
+.rating-badge img {
+  width: 12px;
+  height: 12px;
+}

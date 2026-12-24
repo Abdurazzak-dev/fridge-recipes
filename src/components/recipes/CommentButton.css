@@ -1,0 +1,12 @@
+.comment-count {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comment-count img {
+  width: 19px;
+  height: 19px;
+}

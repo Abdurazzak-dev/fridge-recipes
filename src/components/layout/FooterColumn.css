@@ -1,0 +1,24 @@
+.footer-column h2 {
+  margin: 4px 0 18px;
+  color: #202326;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.footer-column ul {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-column a {
+  color: #68706e;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  color: #509e2f;
+}

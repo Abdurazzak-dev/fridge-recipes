@@ -1,0 +1,16 @@
+.recommended-section {
+  margin-top: 48px;
+}
+
+@media (max-width: 560px) {
+  .recommended-section {
+    margin-top: 36px;
+  }
+}
+
+/* section Button{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+} */

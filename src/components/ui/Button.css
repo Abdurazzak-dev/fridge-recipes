@@ -1,0 +1,45 @@
+.button-primary,
+.button-secondary {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.button-primary {
+  border: 0;
+  background: #3c8122;
+  color: #fff;
+  transition: background-color 160ms ease;
+}
+
+.button-secondary {
+  border: 1px solid #3c8122;
+  background: #ffffff;
+  color: #3c8122;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.button-primary.is-disabled,
+.button-secondary.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.button-primary:not(:disabled):hover {
+  background: #2f6a1b;
+}
+
+.button-secondary:not(:disabled):hover {
+  border-color: #2f6a1b;
+  color: #2f6a1b;
+}
+
+.button-primary:focus-visible,
+.button-secondary:focus-visible {
+  outline: 2px solid #3c8122;
+  outline-offset: 2px;
+}

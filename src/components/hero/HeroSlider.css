@@ -1,0 +1,17 @@
+.hero-slider {
+  position: relative;
+  min-height: 356px;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 21px;
+  background: #27231f;
+  isolation: isolate;
+}
+
+@media (max-width: 560px) {
+  .hero-slider {
+    min-height: 290px;
+    margin-top: 12px;
+    border-radius: 15px;
+  }
+}
