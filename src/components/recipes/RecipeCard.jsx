@@ -1,25 +1,35 @@
-import './RecipeCard.css';
-import CommentButton from './CommentButton';
-import FavoriteButton from './FavoriteButton';
-import RatingBadge from './RatingBadge';
-import TimeBadge from './TimeBadge';
+import "./RecipeCard.css";
+import CommentButton from "./CommentButton";
+import FavoriteButton from "./FavoriteButton";
+import RatingBadge from "./RatingBadge";
+import { Link } from "react-router-dom";
 
 function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
-  const { id, title, image, category, rating, minutes, comments} = recipe;
+  const { id, title, image, category, rating, comments } = recipe;
 
   return (
     <article className="recipe-card">
       <div className="recipe-image-wrap">
-        <img className="recipe-card-image" src={image} alt={title} loading="lazy" />
+        <img
+          className="recipe-card-image"
+          src={image}
+          alt={title}
+          loading="lazy"
+        />
       </div>
       <div className="recipe-card-content">
         <div className="recipe-card-heading">
           <p className="recipe-category">{category}</p>
           <RatingBadge rating={rating} />
         </div>
-        <h3>{title}</h3>
+        <Link
+          to={`/recipes/${id}`}
+          className="recipe-card-link"
+          aria-label={`View recipe for ${title}`}
+        >
+          <h3>{title}</h3>
+        </Link>
         <div className="recipe-card-meta">
-          <TimeBadge minutes={minutes} />
           <div className="recipe-card-actions">
             <FavoriteButton
               isFavorite={isFavorite}

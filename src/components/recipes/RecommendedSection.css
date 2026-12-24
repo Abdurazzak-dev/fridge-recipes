@@ -8,9 +8,10 @@
   }
 }
 
-/* section Button{
+section .button-primary {
   display: flex;
   align-items: center;
   justify-content: center;
   justify-self: center;
-} */
+  margin-top: 24px;
+}
