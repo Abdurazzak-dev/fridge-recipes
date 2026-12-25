@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import SearchBar from '../search/SearchBar';
 import MenuButton from './MenuButton'
 
-function Header({ onSearch, categories}) {
+function Header({ onSearch }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -17,7 +17,7 @@ function Header({ onSearch, categories}) {
           <Logo size='medium' variant='light'/>
         </Link>
       </div>
-      <SearchBar onSearch={onSearch} categories={categories}/>
+      <SearchBar onSearch={onSearch} />
       <div className={`header-navigation${menuOpen ? ' is-open' : ''}`}>
         <NavLinks onNavigate={() => setMenuOpen(false)} />
         <button className="profile-button" type="button" aria-label="Your profile">

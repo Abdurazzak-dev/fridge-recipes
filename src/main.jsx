@@ -4,11 +4,14 @@ import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import FavoritesProvider from "./context/FavoritesProvider";
+import CategoriesProvider from "./context/CategoriesProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <FavoritesProvider>
-      <App />
+      <CategoriesProvider>
+        <App />
+      </CategoriesProvider>
     </FavoritesProvider>
   </BrowserRouter>,
 );
