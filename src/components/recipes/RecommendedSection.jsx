@@ -13,7 +13,7 @@ export default function RecommendedSection({
 }) {
   return (
     <section className="recommended-section" aria-labelledby="recommended-title">
-      <SectionTitle id="recommended-title" title="Recommended Recipes" subtitle="recomendations" />
+      <SectionTitle id="recommended-title" title="Recommended Recipes" />
       {recipes.length > 0 ? (
         <RecipeGrid
           recipes={recipes}

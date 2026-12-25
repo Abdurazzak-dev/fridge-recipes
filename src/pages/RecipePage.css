@@ -1,0 +1,117 @@
+/* Вся страница рецепта */
+.recipe-page {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+.recipe-message {
+  margin: 60px auto;
+  text-align: center;
+  color: #8c9092;
+  font-size: 18px;
+}
+
+.recipe-back {
+  margin-bottom: 20px;
+}
+
+.recipe-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 32px;
+}
+
+.recipe-image {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.recipe-category {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #e8f3e2;
+  color: #3c8122;
+  font-size: 14px;
+}
+
+.recipe-title {
+  margin: 12px 0 24px;
+  color: #17191b;
+  font-size: 32px;
+  font-weight: 650;
+}
+
+.recipe-subtitle {
+  margin: 0 0 12px;
+  color: #17191b;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.recipe-ingredients {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recipe-ingredients li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.recipe-measure {
+  color: #8c9092;
+}
+
+
+.recipe-steps {
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.recipe-steps li {
+  position: relative;
+  margin-bottom: 18px;
+  padding-left: 48px;
+  line-height: 1.7;
+  counter-increment: step;
+}
+
+.recipe-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #3c8122;
+  color: #fff;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .recipe-page {
+    width: calc(100% - 32px);
+  }
+
+  .recipe-top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .recipe-title {
+    font-size: 26px;
+  }
+}

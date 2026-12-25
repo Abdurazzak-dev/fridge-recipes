@@ -9,3 +9,10 @@
   white-space: nowrap;
   border: 0;
 }
+
+.state-message {
+  margin: 60px auto;
+  text-align: center;
+  color: #8c9092;
+  font-size: 18px;
+}

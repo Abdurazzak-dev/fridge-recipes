@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import './HomePage.css';
 import ActionCardList from '../components/actions/ActionCardList';
 import HeroSlider from '../components/hero/HeroSlider';
@@ -14,6 +15,10 @@ export default function HomePage({
   hasMore,
 }) {
   const recipeGridProps = { favoriteIds, onToggleFavorite };
+
+  useEffect(() => {
+    document.title = 'Cookpal - Recipes';
+  }, []);
 
   return (
     <div className="page-container">

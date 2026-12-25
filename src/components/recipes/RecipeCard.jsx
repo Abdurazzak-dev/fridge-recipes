@@ -9,6 +9,11 @@ function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
 
   return (
     <article className="recipe-card">
+      <Link
+          to={`/recipes/${id}`}
+          className="recipe-card-link"
+          aria-label={`View recipe for ${title}`}
+        >
       <div className="recipe-image-wrap">
         <img
           className="recipe-card-image"
@@ -17,6 +22,7 @@ function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
           loading="lazy"
         />
       </div>
+      </Link>
       <div className="recipe-card-content">
         <div className="recipe-card-heading">
           <p className="recipe-category">{category}</p>
