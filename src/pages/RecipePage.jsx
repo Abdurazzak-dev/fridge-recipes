@@ -47,7 +47,7 @@ export default function RecipePage() {
         <img className="recipe-image" src={meal.strMealThumb} alt={meal.strMeal} />
 
         <div className="recipe-info">
-          <span className="recipe-category">{meal.strCategory}</span>
+          <span className="recipe-page-category">{meal.strCategory}</span>
           <h1 className="recipe-title">{meal.strMeal}</h1>
 
           <h2 className="recipe-subtitle">Ingredients</h2>

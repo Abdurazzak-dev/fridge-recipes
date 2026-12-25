@@ -10,32 +10,32 @@ function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
   return (
     <article className="recipe-card">
       <Link
-          to={`/recipes/${id}`}
-          className="recipe-card-link"
-          aria-label={`View recipe for ${title}`}
-        >
-      <div className="recipe-image-wrap">
-        <img
-          className="recipe-card-image"
-          src={image}
-          alt={title}
-          loading="lazy"
-        />
-      </div>
+        to={`/recipes/${id}`}
+        className="recipe-card-link"
+        aria-label={`View recipe for ${title}`}
+      >
+        <div className="recipe-image-wrap">
+          <img
+            className="recipe-card-image"
+            src={image}
+            alt={title}
+            loading="lazy"
+          />
+        </div>
       </Link>
       <div className="recipe-card-content">
         <div className="recipe-card-heading">
           <p className="recipe-category">{category}</p>
           <RatingBadge rating={rating} />
         </div>
-        <Link
-          to={`/recipes/${id}`}
-          className="recipe-card-link"
-          aria-label={`View recipe for ${title}`}
-        >
-          <h3>{title}</h3>
-        </Link>
         <div className="recipe-card-meta">
+          <Link
+            to={`/recipes/${id}`}
+            className="recipe-card-link recipe-card-title"
+            aria-label={`View recipe for ${title}`}
+          >
+            <h3>{title}</h3>
+          </Link>
           <div className="recipe-card-actions">
             <FavoriteButton
               isFavorite={isFavorite}

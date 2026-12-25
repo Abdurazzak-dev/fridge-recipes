@@ -10,6 +10,7 @@ import ContactPage from "./pages/ContactPage";
 import useFetch from "./hooks/useFetch";
 import { useFavorites } from "./context/FavoritesContext";
 
+
 function filterRecipes(recipes, query) {
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -70,15 +71,6 @@ function App() {
         <Route
           path="/"
           element={
-            loading ? (
-              <p className="state-message">Loading...</p>
-            ) : error ? (
-              <p role="alert" className="state-message">
-                {error}
-              </p>
-            ) : filtered.length === 0 ? (
-              <p className="state-message">Recipes not found</p>
-            ) : (
               <HomePage
                 popularRecipes={filteredPopular}
                 recommendedRecipes={filteredRecommended.slice(
@@ -91,8 +83,9 @@ function App() {
                 }
                 onLoadMore={() => setVisibleRecommended((count) => count + 4)}
                 hasMore={visibleRecommended < filteredRecommended.length}
+                loading={loading}
+                error={error}
               />
-            )
           }
         />
         <Route path="/favorites" element={<FavoritesPage />} />

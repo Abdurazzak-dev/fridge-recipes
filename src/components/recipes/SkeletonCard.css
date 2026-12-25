@@ -1,0 +1,51 @@
+.skeleton-card {
+  border: 1px solid #e2e4e6;
+  border-radius: 16px;
+  padding: 8px;
+}
+
+.skeleton-image {
+  height: 200px;
+  border-radius: 8px;
+}
+
+.skeleton-line {
+  height: 14px;
+  margin-top: 12px;
+  border-radius: 4px;
+}
+
+.skeleton-line-short {
+  width: 40%;
+}
+
+.skeleton-block {
+  background: linear-gradient(90deg, #eee 25%, #f7f7f7 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .skeleton-image {
+    height: 155px;
+  }
+}
+@media (max-width: 820px) {
+  .skeleton-image {
+    height: clamp(150px, 27vw, 220px);
+  }
+}
+@media (max-width: 560px) {
+  .skeleton-image {
+    height: 125px;
+  }
+}
