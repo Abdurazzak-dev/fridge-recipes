@@ -5,6 +5,7 @@ const links = [
   { label: 'Home', to: '/' },
   { label: 'Explore', to: '/recipes' },
   { label: 'Help', to: '/footer' },
+  { label: 'Favorites', to: '/favorites'}
 ];
 
 export default function NavLinks({ onNavigate }) {

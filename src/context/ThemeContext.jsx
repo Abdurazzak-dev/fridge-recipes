@@ -1,3 +1,3 @@
 function ThemeContext() {}
 
-export default ThemeContext
+export default ThemeContext;

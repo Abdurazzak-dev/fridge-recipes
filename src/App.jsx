@@ -7,6 +7,7 @@ import FavoritesPage from "./pages/FavoritesPage";
 import RecipePage from "./pages/RecipePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import useFetch from "./hooks/useFetch";
+import { useFavorites } from "./context/FavoritesContext";
 
 function filterRecipes(recipes, query, category) {
   const normalizedQuery = query.trim().toLowerCase();
@@ -36,11 +37,13 @@ const categories = [
 ];
 
 function App() {
+  const { favorites, toggleFavorite } = useFavorites();
+  const favoriteIds = new Set(favorites.map((item) => item.id));
+
   const [filters, setFilters] = useState({
     query: "",
     category: "All categories",
   });
-  const [favoriteIds, setFavoriteIds] = useState(() => new Set());
   const [visibleRecommended, setVisibleRecommended] = useState(8);
 
   const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(filters.query)}`;
@@ -59,19 +62,6 @@ function App() {
 
   const filteredPopular = filtered.slice(0, 8);
   const filteredRecommended = filtered.slice(8);
-  function toggleFavorite(recipeId) {
-    setFavoriteIds((currentFavorites) => {
-      const nextFavorites = new Set(currentFavorites);
-
-      if (nextFavorites.has(recipeId)) {
-        nextFavorites.delete(recipeId);
-      } else {
-        nextFavorites.add(recipeId);
-      }
-
-      return nextFavorites;
-    });
-  }
 
   function handleSearch(nextFilters) {
     setFilters(nextFilters);
@@ -79,37 +69,37 @@ function App() {
   }
 
   return (
-    <Layout onSearch={handleSearch} categories={categories}>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            loading ? (
-              <p>Загрузка...</p>
-            ) : error ? (
-              <p role="alert">{error}</p>
-            ) : filtered.length === 0 ? (
-              <p>Ничего не найдено</p>
-            ) : (
-              <HomePage
-                popularRecipes={filteredPopular}
-                recommendedRecipes={filteredRecommended.slice(
-                  0,
-                  visibleRecommended,
-                )}
-                favoriteIds={favoriteIds}
-                onToggleFavorite={toggleFavorite}
-                onLoadMore={() => setVisibleRecommended((count) => count + 4)}
-                hasMore={visibleRecommended < filteredRecommended.length}
-              />
-            )
-          }
-        />
-        <Route path="/favorites" element={<FavoritesPage />} />
-        <Route path="/recipes/:id" element={<RecipePage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </Layout>
+      <Layout onSearch={handleSearch} categories={categories}>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              loading ? (
+                <p>Загрузка...</p>
+              ) : error ? (
+                <p role="alert">{error}</p>
+              ) : filtered.length === 0 ? (
+                <p>Ничего не найдено</p>
+              ) : (
+                <HomePage
+                  popularRecipes={filteredPopular}
+                  recommendedRecipes={filteredRecommended.slice(
+                    0,
+                    visibleRecommended,
+                  )}
+                  favoriteIds={favoriteIds}
+                  onToggleFavorite={(id) => toggleFavorite(filtered.find((r) => r.id === id))}
+                  onLoadMore={() => setVisibleRecommended((count) => count + 4)}
+                  hasMore={visibleRecommended < filteredRecommended.length}
+                />
+              )
+            }
+          />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/recipes/:id" element={<RecipePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Layout>
   );
 }
 

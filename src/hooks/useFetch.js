@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export default function useFetch(url) {
   const [result, setResult] = useState({ url: null, data: null, error: null });
@@ -13,7 +13,7 @@ export default function useFetch(url) {
       })
       .then((data) => setResult({ url, data, error: null }))
       .catch((error) => {
-        if (error.name !== 'AbortError') {
+        if (error.name !== "AbortError") {
           setResult({ url, data: null, error: error.message });
         }
       });
