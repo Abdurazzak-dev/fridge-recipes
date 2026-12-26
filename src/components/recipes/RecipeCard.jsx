@@ -3,6 +3,7 @@ import CommentButton from "./CommentButton";
 import FavoriteButton from "./FavoriteButton";
 import RatingBadge from "./RatingBadge";
 import { Link } from "react-router-dom";
+import { memo } from "react";
 
 function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
   const { id, title, image, category, rating, comments } = recipe;
@@ -50,4 +51,4 @@ function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
   );
 }
 
-export default RecipeCard;
+export default memo(RecipeCard);

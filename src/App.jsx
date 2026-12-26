@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useCallback } from "react";
 import "./App.css";
 import Layout from "./components/layout/Layout";
 import HomePage from "./pages/HomePage";
@@ -9,7 +9,6 @@ import NotFoundPage from "./pages/NotFoundPage";
 import ContactPage from "./pages/ContactPage";
 import useFetch from "./hooks/useFetch";
 import { useFavorites } from "./context/FavoritesContext";
-
 
 function filterRecipes(recipes, query) {
   const normalizedQuery = query.trim().toLowerCase();
@@ -46,6 +45,8 @@ function App() {
 
   const { data, loading, error } = useFetch(url);
 
+  
+
   const filtered = useMemo(() => {
     const recipes = (data?.meals ?? []).map((meal) => ({
       id: meal.idMeal,
@@ -56,6 +57,11 @@ function App() {
     }));
     return filterRecipes(recipes, filters.query);
   }, [data, filters]);
+
+  const handleToggleFavorite = useCallback(
+    (id) => toggleFavorite(filtered.find((r) => r.id === id)),
+    [filtered, toggleFavorite],
+  );
 
   const filteredPopular = filtered.slice(0, 8);
   const filteredRecommended = filtered.slice(8);
@@ -71,21 +77,19 @@ function App() {
         <Route
           path="/"
           element={
-              <HomePage
-                popularRecipes={filteredPopular}
-                recommendedRecipes={filteredRecommended.slice(
-                  0,
-                  visibleRecommended,
-                )}
-                favoriteIds={favoriteIds}
-                onToggleFavorite={(id) =>
-                  toggleFavorite(filtered.find((r) => r.id === id))
-                }
-                onLoadMore={() => setVisibleRecommended((count) => count + 4)}
-                hasMore={visibleRecommended < filteredRecommended.length}
-                loading={loading}
-                error={error}
-              />
+            <HomePage
+              popularRecipes={filteredPopular}
+              recommendedRecipes={filteredRecommended.slice(
+                0,
+                visibleRecommended,
+              )}
+              favoriteIds={favoriteIds}
+              onToggleFavorite={handleToggleFavorite}
+              onLoadMore={() => setVisibleRecommended((count) => count + 4)}
+              hasMore={visibleRecommended < filteredRecommended.length}
+              loading={loading}
+              error={error}
+            />
           }
         />
         <Route path="/favorites" element={<FavoritesPage />} />

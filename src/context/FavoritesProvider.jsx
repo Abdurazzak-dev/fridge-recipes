@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FavoritesContext } from "./FavoritesContext";
 
 export default function FavoritesProvider({ children }) {
@@ -11,7 +11,7 @@ export default function FavoritesProvider({ children }) {
     localStorage.setItem("favorites", JSON.stringify(favorites));
   }, [favorites]);
 
-  function toggleFavorite(recipe) {
+  const toggleFavorite = useCallback((recipe) => {
     setFavorites((current) => {
       const exists = current.some((item) => item.id === recipe.id);
 
@@ -19,7 +19,7 @@ export default function FavoritesProvider({ children }) {
         ? current.filter((item) => item.id !== recipe.id)
         : [...current, recipe];
     });
-  }
+  }, []);
 
   return (
     <FavoritesContext.Provider
