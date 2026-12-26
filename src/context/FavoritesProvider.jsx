@@ -9,7 +9,7 @@ export default function FavoritesProvider({ children }) {
 
   useEffect(() => {
     localStorage.setItem("favorites", JSON.stringify(favorites));
-  },[favorites])
+  }, [favorites]);
 
   function toggleFavorite(recipe) {
     setFavorites((current) => {

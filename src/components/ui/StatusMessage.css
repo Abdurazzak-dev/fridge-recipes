@@ -1,6 +1,6 @@
 .status-message {
   margin: 28px 0;
-  color: #65706b;
+  color: var(--color-muted);
   font-size: 15px;
   text-align: center;
 }

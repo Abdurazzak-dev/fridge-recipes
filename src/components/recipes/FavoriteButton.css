@@ -18,3 +18,8 @@
 .favorite-button.is-favorite img {
   filter: invert(39%) sepia(75%) saturate(641%) hue-rotate(70deg) brightness(94%) contrast(89%);
 }
+
+/* В тёмной теме иконка становится светлой: сначала чёрная, потом переворачиваем в светло-серую */
+[data-theme="dark"] .favorite-button:not(.is-favorite) img {
+  filter: brightness(0) invert(0.9);
+}

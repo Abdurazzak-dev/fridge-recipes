@@ -9,3 +9,8 @@
   width: 25px;
   height: 25px;
 }
+
+/* В тёмной теме иконка становится светлой: сначала чёрная, потом переворачиваем в светло-серую */
+[data-theme="dark"] .menu-toggle img {
+  filter: brightness(0) invert(0.9);
+}

@@ -13,6 +13,6 @@
 .state-message {
   margin: 60px auto;
   text-align: center;
-  color: #8c9092;
+  color: var(--color-muted);
   font-size: 18px;
 }

@@ -1,3 +1,7 @@
-function ThemeContext() {}
+import { useContext, createContext } from "react";
 
-export default ThemeContext;
+export const ThemeContext = createContext(null);
+
+export function useTheme() {
+  return useContext(ThemeContext);
+}

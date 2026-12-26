@@ -1,7 +1,7 @@
 .newsletter > p {
   max-width: 280px;
   margin: 18px 0 0;
-  color: #68706e;
+  color: var(--color-muted);
   font-size: 14px;
   line-height: 1.7;
   margin-top: -6px;
@@ -9,7 +9,7 @@
 
 .newsletter h2 {
   margin: 4px 0 18px;
-  color: #202326;
+  color: var(--color-heading);
   font-size: 16px;
   font-weight: 650;
 }
@@ -26,16 +26,16 @@
   min-width: 0;
   height: 44px;
   padding: 0 12px;
-  border: 1px solid #dfe3df;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: #fff;
-  color: #202326;
+  background: var(--color-surface);
+  color: var(--color-text);
   font: inherit;
   font-size: 13px;
 }
 
 #newsletter-success {
   margin-top: 10px;
-  color: #3c8122;
+  color: var(--color-accent);
   font-size: 13px;
 }

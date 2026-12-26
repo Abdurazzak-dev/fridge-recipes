@@ -3,6 +3,7 @@ import FooterColumn from './FooterColumn';
 import Logo from './Logo';
 import NewsletterForm from './NewsletterForm';
 import SocialLinks from './SocialLinks';
+import { useTheme } from '../../context/ThemeContext';
 
 const companyLinks = [
   { label: 'Home', href: '#home' },
@@ -19,12 +20,14 @@ const resourceLinks = [
 ];
 
 function Footer() {
+  const { theme } = useTheme();
+
   return (
     <footer className="site-footer" id="footer">
       <div className="footer-main">
         <div className="footer-about">
           <a className="brand-link" href="#home" aria-label="Cookpal home">
-            <Logo />
+            <Logo variant={theme} />
           </a>
           <p>
             Cookpal is a recipe website with a wide variety of delicious recipes,

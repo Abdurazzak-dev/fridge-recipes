@@ -2,9 +2,9 @@
   min-width: 0;
   max-width: 305px;
   overflow: hidden;
-  border: 1px solid #e2e4e6;
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: 0 2px 6px rgb(25 33 38 / 4%);
   transition: box-shadow 180ms ease, transform 180ms ease;
   padding: 8px;
@@ -29,7 +29,7 @@
 .recipe-image-wrap {
   height: 200px;
   overflow: hidden;
-  background: #f2f2ef;
+  background: var(--color-surface-alt);
   border-radius: 8px;
 }
 
@@ -59,7 +59,7 @@
 .recipe-category {
   overflow: hidden;
   margin: 0;
-  color: #8c9092;
+  color: var(--color-muted);
   font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -68,7 +68,7 @@
 .recipe-card h3 {
   overflow: hidden;
   margin: 0;
-  color: #202225;
+  color: var(--color-heading);
   font-size: 16px;
   font-weight: 600;
   text-overflow: ellipsis;

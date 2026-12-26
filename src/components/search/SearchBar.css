@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   border-radius: 6px;
-  background: #f3f3f3;
+  background: var(--color-surface-alt);
 }
 
 .search-form input {
@@ -16,13 +16,13 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #333b43;
+  color: var(--color-text);
   font: inherit;
   font-size: 13px;
 }
 
 .search-form input::placeholder {
-  color: #8c9095;
+  color: var(--color-muted);
 }
 
 .search-submit {

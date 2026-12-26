@@ -1,6 +1,6 @@
 .footer-column h2 {
   margin: 4px 0 18px;
-  color: #202326;
+  color: var(--color-heading);
   font-size: 16px;
   font-weight: 650;
 }
@@ -14,11 +14,11 @@
 }
 
 .footer-column a {
-  color: #68706e;
+  color: var(--color-muted);
   font-size: 14px;
   text-decoration: none;
 }
 
 .footer-column a:hover {
-  color: #509e2f;
+  color: var(--color-accent);
 }

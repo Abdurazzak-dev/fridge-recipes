@@ -5,7 +5,7 @@
 }
 
 .main-nav a {
-  color: #252b2f;
+  color: var(--color-text);
   font-size: 14px;
   text-decoration: none;
   transition: color 160ms ease;
@@ -13,7 +13,7 @@
 
 .main-nav a:hover,
 .main-nav a.active {
-  color: #509e2f;
+  color: var(--color-accent);
 }
 
 @media (max-width: 1100px) {

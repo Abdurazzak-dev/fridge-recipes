@@ -10,3 +10,8 @@
   width: 19px;
   height: 19px;
 }
+
+/* В тёмной теме иконка становится светлой: сначала чёрная, потом переворачиваем в светло-серую */
+[data-theme="dark"] .comment-count img {
+  filter: brightness(0) invert(0.9);
+}

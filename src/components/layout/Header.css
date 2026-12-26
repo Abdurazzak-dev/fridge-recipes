@@ -43,7 +43,7 @@
   border: 2px solid #e6f0dc;
   border-radius: 50%;
   background: #509e2f;
-  color: #fff;
+  color: var(--color-heading);
   font-weight: 700;
 }
 
@@ -64,28 +64,29 @@
 
 @media (max-width: 820px) {
   .site-header {
+    position: relative; /* меню позиционируется от шапки */
     grid-template-columns: auto minmax(0, 1fr);
     padding: 14px 0;
   }
 
   .header-navigation {
-    position: relative;
     justify-self: end;
   }
 
+  /* Выпадающее меню слева, прямо под кнопкой ☰ */
   .header-navigation .main-nav {
     position: absolute;
     z-index: 3;
-    top: 42px;
-    right: 0;
+    top: 56px;
+    left: 0;
     min-width: 180px;
     display: none;
     align-items: stretch;
     gap: 0;
     padding: 8px;
-    border: 1px solid #e8eae6;
+    border: 1px solid var(--color-border);
     border-radius: 10px;
-    background: #fff;
+    background: var(--color-surface);
     box-shadow: 0 12px 30px rgb(24 32 22 / 12%);
   }
 
@@ -125,4 +126,13 @@
   display: block;
   width: 25px;
   height: 25px;
+}
+
+.theme-toggle {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
 }

@@ -5,13 +5,16 @@ import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import FavoritesProvider from "./context/FavoritesProvider";
 import CategoriesProvider from "./context/CategoriesProvider.jsx";
+import ThemeProvider from "./context/ThemeProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
-    <FavoritesProvider>
-      <CategoriesProvider>
-        <App />
-      </CategoriesProvider>
-    </FavoritesProvider>
+    <ThemeProvider>
+      <FavoritesProvider>
+        <CategoriesProvider>
+          <App />
+        </CategoriesProvider>
+      </FavoritesProvider>
+    </ThemeProvider>
   </BrowserRouter>,
 );
