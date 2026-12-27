@@ -20,7 +20,12 @@ export default function RecipePage() {
   }, [mealName]);
 
   if (loading) return <p className="recipe-message">Loading...</p>;
-  if (error) return <p className="recipe-message" role="alert">{error}</p>;
+  if (error)
+    return (
+      <p className="recipe-message" role="alert">
+        {error}
+      </p>
+    );
 
   const meal = data?.meals?.[0];
   if (!meal) return <p className="recipe-message">Recipe not found</p>;
@@ -44,7 +49,11 @@ export default function RecipePage() {
       </div>
 
       <div className="recipe-top">
-        <img className="recipe-image" src={meal.strMealThumb} alt={meal.strMeal} />
+        <img
+          className="recipe-image"
+          src={meal.strMealThumb}
+          alt={meal.strMeal}
+        />
 
         <div className="recipe-info">
           <span className="recipe-page-category">{meal.strCategory}</span>

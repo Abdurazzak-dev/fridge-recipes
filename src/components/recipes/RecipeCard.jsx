@@ -1,12 +1,11 @@
 import "./RecipeCard.css";
-import CommentButton from "./CommentButton";
 import FavoriteButton from "./FavoriteButton";
 import RatingBadge from "./RatingBadge";
 import { Link } from "react-router-dom";
 import { memo } from "react";
 
 function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
-  const { id, title, image, category, rating, comments } = recipe;
+  const { id, title, image, category, rating } = recipe;
 
   return (
     <article className="recipe-card">
@@ -43,7 +42,6 @@ function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
               onClick={() => onToggleFavorite(id)}
               recipeName={title}
             />
-            <CommentButton count={comments} />
           </div>
         </div>
       </div>
