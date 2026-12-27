@@ -1,7 +1,8 @@
 import Button from "../components/ui/Button";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import "./RegisterPage.css";
+import { useAuth } from "../context/AuthContext";
 
 const initialForm = {
   name: "",
@@ -34,6 +35,10 @@ export default function RegisterPage() {
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
   const navigate = useNavigate();
+  const { login } = useAuth();
+  const location = useLocation();
+
+  const from = location.state?.from ?? "/recipes";
 
   useEffect(() => {
     document.title = "Sign up - Cookpal";
@@ -58,6 +63,7 @@ export default function RegisterPage() {
 
     if (Object.keys(nextErrors).length > 0) return;
 
+    login({ name: form.name.trim(), email: form.email.trim() });
     setSent(true);
   }
 
@@ -72,7 +78,9 @@ export default function RegisterPage() {
       <div className="page-container register-page register-success">
         <h1>Welcome, {form.name}!</h1>
         <p role="status">Your account has been created.</p>
-        <Button onClick={() => navigate("/recipes")}>Browse recipes</Button>
+        <Button onClick={() => navigate(from, { replace: true })}>
+          Continue
+        </Button>
       </div>
     );
   }

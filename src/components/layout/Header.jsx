@@ -8,10 +8,12 @@ import MenuButton from "./MenuButton";
 import { useTheme } from "../../context/ThemeContext";
 import moonIcon from "../../assets/moon.svg";
 import sunIcon from "../../assets/sun.svg";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const { user, logout } = useAuth();
 
   return (
     <header className="site-header" id="home">
@@ -37,15 +39,18 @@ export default function Header() {
         >
           <img src={theme === "light" ? moonIcon : sunIcon} alt="" />
         </button>
-        <button
-          className="profile-button"
-          type="button"
-          aria-label="Your profile"
-        >
-          <span className="profile-avatar">M</span>
-        </button>
+        {user && (
+          <button
+            className="profile-button"
+            type="button"
+            onClick={logout}
+            aria-label={`Log out ${user.name}`}
+            title="Log out"
+          >
+            <span className="profile-avatar">{user.name[0].toUpperCase()}</span>
+          </button>
+        )}
       </div>
     </header>
   );
 }
-
