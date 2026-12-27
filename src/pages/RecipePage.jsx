@@ -59,6 +59,17 @@ export default function RecipePage() {
           <span className="recipe-page-category">{meal.strCategory}</span>
           <h1 className="recipe-title">{meal.strMeal}</h1>
 
+          {meal.strYoutube && (
+            <a
+              className="recipe-video-link"
+              href={meal.strYoutube}
+              target="_blank"
+              rel="noreferrer"
+            >
+              ▶ Watch on YouTube
+            </a>
+          )}
+
           <h2 className="recipe-subtitle">Ingredients</h2>
           <ul className="recipe-ingredients">
             {ingredients.map((item) => (
