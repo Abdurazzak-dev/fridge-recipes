@@ -6,7 +6,7 @@ import FavoritesPage from "./pages/FavoritesPage";
 import RecipePage from "./pages/RecipePage";
 import RecipesPage from "./pages/RecipesPage";
 import NotFoundPage from "./pages/NotFoundPage";
-import ContactPage from "./pages/ContactPage";
+import RegisterPage from "./pages/RegisterPage";
 
 function App() {
   return (
@@ -16,7 +16,7 @@ function App() {
         <Route path="/favorites" element={<FavoritesPage />} />
         <Route path="/recipes" element={<RecipesPage />} />
         <Route path="/recipes/:id" element={<RecipePage />} />
-        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Layout>

@@ -27,6 +27,7 @@
   --color-accent-soft: #e8f3e2; /* светло-зелёная подложка */
   --color-skeleton: #eeeeee; /* скелетон */
   --color-skeleton-shine: #f7f7f7; /* блик скелетона */
+  --color-error: #c62828; /* текст и рамка ошибок в формах */
 }
 
 [data-theme="dark"] {
@@ -41,6 +42,7 @@
   --color-accent-soft: #24351e;
   --color-skeleton: #2a2e33;
   --color-skeleton-shine: #353a40;
+  --color-error: #ff7a7a;
   color-scheme: dark; /* тёмные полосы прокрутки и стандартные поля браузера */
 }
 

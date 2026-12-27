@@ -4,8 +4,8 @@ import { NavLink } from 'react-router-dom';
 const links = [
   { label: 'Home', to: '/' },
   { label: 'Explore', to: '/recipes' },
-  { label: 'Help', to: '/footer' },
-  { label: 'Favorites', to: '/favorites'}
+  { label: 'Favorites', to: '/favorites'},
+  { label: 'Sign up', to: '/register' }
 ];
 
 export default function NavLinks({ onNavigate }) {

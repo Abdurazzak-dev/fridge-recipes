@@ -1,0 +1,120 @@
+/* Карточка формы по центру страницы */
+.register-page {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.register-page h1 {
+  margin: 0 0 24px;
+  color: var(--color-heading);
+  font-size: 28px;
+}
+
+/* Поля идут столбиком */
+.register-page form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Подпись над полем; отступ сверху отделяет поля друг от друга */
+.register-page label {
+  margin-top: 16px;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.register-page label:first-child {
+  margin-top: 0;
+}
+
+.register-page input:not([type="checkbox"]),
+.register-page select,
+.register-page textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.register-page textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.register-page input:focus,
+.register-page select:focus,
+.register-page textarea:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+/* aria-invalid="true" ставится, когда у поля есть ошибка.
+   Тег в селекторе нужен, чтобы перебить правило с input:not(...) выше */
+.register-page input[aria-invalid="true"],
+.register-page select[aria-invalid="true"],
+.register-page textarea[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.form-error {
+  margin: 6px 0 0;
+  color: var(--color-error);
+  font-size: 13px;
+}
+
+/* Чекбокс и текст в одну строку */
+.register-page .form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.form-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+
+.register-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.register-actions .button-primary {
+  flex: 1;
+}
+
+/* Экран успеха */
+.register-success {
+  text-align: center;
+}
+
+.register-success p {
+  margin: 0 0 24px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 560px) {
+  .register-page {
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .register-page h1 {
+    font-size: 24px;
+  }
+}
