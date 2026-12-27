@@ -6,6 +6,7 @@ import SkeletonCard from "../components/recipes/SkeletonCard";
 import RecipeGrid from "../components/recipes/RecipeGrid";
 import StatusMessage from "../components/ui/StatusMessage";
 import { toRecipe } from "../api/mealdb";
+import "./RecipesPage.css";
 
 function filterRecipes(recipes, query) {
   const normalizedQuery = query.trim().toLowerCase();
@@ -26,9 +27,10 @@ export default function RecipesPage() {
     document.title = "Recipes - Cookpal";
   }, []);
 
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
   const category = searchParams.get("category") ?? "All categories";
+  const sort = searchParams.get("sort") ?? "default";
 
   const isAllCategories = category === "All categories";
   let url;
@@ -43,8 +45,16 @@ export default function RecipesPage() {
 
   const filtered = useMemo(() => {
     const recipes = (data?.meals ?? []).map((meal) => toRecipe(meal, category));
-    return filterRecipes(recipes, query);
-  }, [data, query, category]);
+    const result = filterRecipes(recipes, query);
+
+    if (sort === "rating") {
+      return [...result].sort((a, b) => b.rating - a.rating);
+    }
+    if (sort === "name") {
+      return [...result].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return result;
+  }, [data, query, category, sort]);
 
   const { favorites, toggleFavorite } = useFavorites();
   const favoriteIds = new Set(favorites.map((item) => item.id));
@@ -54,9 +64,28 @@ export default function RecipesPage() {
     [filtered, toggleFavorite],
   );
 
+  function handleSortChange(e) {
+    const next = new URLSearchParams(searchParams);
+    next.set("sort", e.target.value);
+    setSearchParams(next);
+  }
+
   return (
     <div className="page-container">
-      <h1>Recipes</h1>
+      <div className="recipes-header">
+        <h1>Recipes</h1>
+        <div className="recipes-sort">
+          <select
+            value={sort}
+            onChange={handleSortChange}
+            aria-label="Sort recipes"
+          >
+            <option value="default">Default</option>
+            <option value="rating">Top rated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
       {loading ? (
         <div role="status" aria-label="Loading recipes">
           <div className="recipe-grid">
