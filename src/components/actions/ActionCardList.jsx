@@ -2,11 +2,11 @@ import './ActionCardList.css';
 import ActionCard from './ActionCard';
 
 const actions = [
-  { label: 'Recipes & Menus', tone: 'coral' },
-  { label: 'Share your recipe', tone: 'lime' },
-  { label: 'Custom meal plan', tone: 'gold' },
-  { label: 'Create grocery list', tone: 'orange' },
-  { label: 'Cooking Tips & Tricks', tone: 'green' },
+  { label: 'All recipes', to: '/recipes', tone: 'coral' },
+  { label: 'Top rated', to: '/recipes?sort=rating', tone: 'lime' },
+  { label: 'Desserts', to: '/recipes?category=Dessert', tone: 'gold' },
+  { label: 'Vegetarian', to: '/recipes?category=Vegetarian', tone: 'orange' },
+  { label: 'My favorites', to: '/favorites', tone: 'green' },
 ];
 
 export default function ActionCardList() {

@@ -1,4 +1,6 @@
 import './HeroSlide.css';
+import { Link } from 'react-router-dom';
+
 export default function HeroSlide({ slide }) {
   return (
     <div
@@ -8,7 +10,10 @@ export default function HeroSlide({ slide }) {
       <div className="hero-copy">
         <p className="hero-eyebrow">{slide.eyebrow}</p>
         <h1>{slide.title}</h1>
-        <p className="hero-author">By {slide.author}</p>
+        <p className="hero-text">{slide.text}</p>
+        <Link className="hero-link" to={slide.link.to}>
+          {slide.link.label}
+        </Link>
       </div>
     </div>
   );

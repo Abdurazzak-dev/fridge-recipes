@@ -7,15 +7,17 @@ import SliderControls from './SliderControls';
 
 const slides = [
   {
-    eyebrow: 'Trending now',
-    title: 'Mike’s famous salad with cheese',
-    author: 'John Mike',
+    eyebrow: 'Cookpal recipes',
+    title: 'Find something tasty to cook today',
+    text: 'Search hundreds of recipes by name or category.',
+    link: { label: 'Explore recipes', to: '/recipes' },
     image: heroImage,
   },
   {
-    eyebrow: 'Made for sharing',
-    title: 'A little taste of Italy',
-    author: 'Cookpal kitchen',
+    eyebrow: 'Taste of Italy',
+    title: 'Pasta classics for every day',
+    text: 'Simple Italian dishes you can make at home.',
+    link: { label: 'See pasta recipes', to: '/recipes?category=Pasta' },
     image: pastaImage,
   },
 ];

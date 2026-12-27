@@ -1,11 +1,12 @@
 import './ActionCard.css';
+import { Link } from 'react-router-dom';
 import chevronIcon from '../../assets/right-chevron.svg';
 
-export default function ActionCard({ label, tone }) {
+export default function ActionCard({ label, to, tone }) {
   return (
-    <a className={`action-card action-card--${tone}`} href="#recipes">
+    <Link className={`action-card action-card--${tone}`} to={to}>
       <span>{label}</span>
       <img src={chevronIcon} alt="" />
-    </a>
+    </Link>
   );
 }
