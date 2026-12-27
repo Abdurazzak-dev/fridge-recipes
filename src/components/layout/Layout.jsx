@@ -1,11 +1,11 @@
-import './Layout.css';
-import Header from './Header';
-import Footer from './Footer';
+import "./Layout.css";
+import Header from "./Header";
+import Footer from "./Footer";
 
-function Layout({ children, onSearch }) {
+function Layout({ children }) {
   return (
     <div className="layout">
-      <Header onSearch={onSearch} />
+      <Header />
       <main className="main-content">{children}</main>
       <Footer />
     </div>

@@ -19,7 +19,7 @@ export default function RecipePage() {
     }
   }, [mealName]);
 
-  if (loading) return <p className="recipe-message">Loadin...</p>;
+  if (loading) return <p className="recipe-message">Loading...</p>;
   if (error) return <p className="recipe-message" role="alert">{error}</p>;
 
   const meal = data?.meals?.[0];

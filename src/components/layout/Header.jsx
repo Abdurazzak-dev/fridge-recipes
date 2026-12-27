@@ -7,7 +7,7 @@ import SearchBar from "../search/SearchBar";
 import MenuButton from "./MenuButton";
 import { useTheme } from "../../context/ThemeContext";
 
-export default function Header({ onSearch }) {
+export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
@@ -22,7 +22,7 @@ export default function Header({ onSearch }) {
           <Logo size="medium" variant={theme} />
         </Link>
       </div>
-      <SearchBar onSearch={onSearch} />
+      <SearchBar />
       <div className={`header-navigation${menuOpen ? " is-open" : ""}`}>
         <NavLinks onNavigate={() => setMenuOpen(false)} />
         <button
