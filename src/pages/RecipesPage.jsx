@@ -2,10 +2,8 @@ import { useCallback, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useFavorites } from "../context/FavoritesContext";
 import useFetch from "../hooks/useFetch";
-import SkeletonCard from "../components/recipes/SkeletonCard";
-import RecipeGrid from "../components/recipes/RecipeGrid";
-import StatusMessage from "../components/ui/StatusMessage";
 import { toRecipe } from "../api/mealdb";
+import RecipeResults from "../components/recipes/RecipeResults";
 import "./RecipesPage.css";
 
 function filterRecipes(recipes, query) {
@@ -86,25 +84,13 @@ export default function RecipesPage() {
           </select>
         </div>
       </div>
-      {loading ? (
-        <div role="status" aria-label="Loading recipes">
-          <div className="recipe-grid">
-            {Array.from({ length: 8 }, (_, index) => (
-              <SkeletonCard key={index} />
-            ))}
-          </div>
-        </div>
-      ) : error ? (
-        <StatusMessage message={error} />
-      ) : filtered.length === 0 ? (
-        <StatusMessage message="Recipes not found" />
-      ) : (
-        <RecipeGrid
-          recipes={filtered}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={handleToggleFavorite}
-        />
-      )}
+      <RecipeResults
+        loading={loading}
+        error={error}
+        recipes={filtered}
+        favoriteIds={favoriteIds}
+        onToggleFavorite={handleToggleFavorite}
+      />
     </div>
   );
 }

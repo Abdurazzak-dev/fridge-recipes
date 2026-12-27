@@ -2,13 +2,11 @@ import { useEffect, useCallback, useMemo, useState } from "react";
 import "./HomePage.css";
 import ActionCardList from "../components/actions/ActionCardList";
 import HeroSlider from "../components/hero/HeroSlider";
-import RecipeGrid from "../components/recipes/RecipeGrid";
 import RecommendedSection from "../components/recipes/RecommendedSection";
-import StatusMessage from "../components/ui/StatusMessage";
-import SkeletonCard from "../components/recipes/SkeletonCard";
 import useFetch from "../hooks/useFetch";
 import { useFavorites } from "../context/FavoritesContext";
 import { toRecipe } from "../api/mealdb";
+import RecipeResults from "../components/recipes/RecipeResults";
 
 export default function HomePage() {
   const { favorites, toggleFavorite } = useFavorites();
@@ -44,25 +42,13 @@ export default function HomePage() {
         id="recipes"
         aria-label="Trending recipes"
       >
-        {loading ? (
-          <div role="status" aria-label="Loading recipes">
-            <div className="recipe-grid">
-              {Array.from({ length: 8 }, (_, index) => (
-                <SkeletonCard key={index} />
-              ))}
-            </div>
-          </div>
-        ) : error ? (
-          <StatusMessage message={error} />
-        ) : popular.length === 0 ? (
-          <StatusMessage message="Recipes not found" />
-        ) : (
-          <RecipeGrid
-            recipes={popular}
-            favoriteIds={favoriteIds}
-            onToggleFavorite={handleToggleFavorite}
-          />
-        )}
+        <RecipeResults
+          loading={loading}
+          error={error}
+          recipes={popular}
+          favoriteIds={favoriteIds}
+          onToggleFavorite={handleToggleFavorite}
+        />
       </section>
       {!loading && (
         <RecommendedSection

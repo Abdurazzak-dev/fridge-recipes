@@ -6,6 +6,8 @@ import { Link } from "react-router-dom";
 import SearchBar from "../search/SearchBar";
 import MenuButton from "./MenuButton";
 import { useTheme } from "../../context/ThemeContext";
+import moonIcon from "../../assets/moon.svg";
+import sunIcon from "../../assets/sun.svg";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,7 +35,7 @@ export default function Header() {
             theme === "light" ? "Switch to dark theme" : "Switch to light theme"
           }
         >
-          {theme === "light" ? "🌙" : "☀️"}
+          <img src={theme === "light" ? moonIcon : sunIcon} alt="" />
         </button>
         <button
           className="profile-button"

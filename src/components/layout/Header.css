@@ -129,10 +129,21 @@
 }
 
 .theme-toggle {
+  display: grid;
+  place-items: center;
   padding: 4px;
   border: 0;
   background: transparent;
-  font-size: 20px;
-  line-height: 1;
   cursor: pointer;
+}
+
+.theme-toggle img {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* В тёмной теме иконка светлая, как у меню и лайка */
+[data-theme="dark"] .theme-toggle img {
+  filter: brightness(0) invert(0.9);
 }
