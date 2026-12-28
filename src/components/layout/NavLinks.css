@@ -16,6 +16,24 @@
   color: var(--color-accent);
 }
 
+/* «Log in» выглядит как основная зелёная кнопка */
+.main-nav a.nav-login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #3c8122;
+  color: #fff;
+  font-weight: 600;
+}
+
+.main-nav a.nav-login:hover,
+.main-nav a.nav-login.active {
+  background: #2f6a1b;
+  color: #fff;
+}
+
 @media (max-width: 1100px) {
   .main-nav {
     gap: 18px;

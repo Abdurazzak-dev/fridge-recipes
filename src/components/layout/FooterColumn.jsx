@@ -1,4 +1,6 @@
 import './FooterColumn.css';
+import { Link } from 'react-router-dom';
+
 export default function FooterColumn({ title, links }) {
   return (
     <div className="footer-column">
@@ -6,7 +8,7 @@ export default function FooterColumn({ title, links }) {
       <ul>
         {links.map((link) => (
           <li key={link.label}>
-            <a href={link.href}>{link.label}</a>
+            <Link to={link.to}>{link.label}</Link>
           </li>
         ))}
       </ul>

@@ -22,7 +22,11 @@ export default function NavLinks({ onNavigate }) {
           {link.label}
         </NavLink>
       ))}
-      {!user && <NavLink to="/login" onClick={onNavigate}>Log in</NavLink>}
+      {!user && (
+        <NavLink className="nav-login" to="/login" onClick={onNavigate}>
+          Log in
+        </NavLink>
+      )}
     </nav>
   );
 }
