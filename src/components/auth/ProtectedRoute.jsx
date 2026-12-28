@@ -8,7 +8,7 @@ export default function ProtectedRoute({children}) {
 
   if (!user) {
     return (
-      <Navigate to="/register" replace state={{ from: location.pathname }} />
+      <Navigate to="/login" replace state={{ from: location.pathname }} />
     );
   }
 

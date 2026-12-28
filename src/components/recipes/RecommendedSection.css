@@ -8,7 +8,7 @@
   }
 }
 
-section .button-primary {
+.recommended-section .button-primary {
   display: flex;
   align-items: center;
   justify-content: center;

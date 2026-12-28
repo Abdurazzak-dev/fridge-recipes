@@ -1,14 +1,16 @@
 import './NavLinks.css';
 import { NavLink } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 const links = [
   { label: 'Home', to: '/' },
   { label: 'Explore', to: '/recipes' },
   { label: 'Favorites', to: '/favorites'},
-  { label: 'Sign up', to: '/register' }
 ];
 
 export default function NavLinks({ onNavigate }) {
+  const { user } = useAuth();
+
   return (
     <nav className="main-nav" aria-label="Main navigation">
       {links.map((link) => (
@@ -20,6 +22,7 @@ export default function NavLinks({ onNavigate }) {
           {link.label}
         </NavLink>
       ))}
+      {!user && <NavLink to="/login" onClick={onNavigate}>Log in</NavLink>}
     </nav>
   );
 }

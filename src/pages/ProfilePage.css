@@ -1,0 +1,139 @@
+/* Карточка с данными пользователя */
+.profile-card {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin: 40px 0;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+/* Колонка с фото и кнопкой под ним */
+.profile-photo-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Большой круг: фото или первая буква имени */
+.profile-photo {
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #509e2f;
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Подпись-кнопка «Change photo» */
+.profile-photo-button {
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Прячем стандартный input type="file", но оставляем его доступным с клавиатуры */
+.profile-photo-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.profile-photo-button:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.profile-info p {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.profile-name-row,
+.profile-name-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-name-row h1 {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: 32px;
+  overflow-wrap: anywhere;
+}
+
+.profile-name-form input {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.profile-name-form input:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.profile-info .profile-email {
+  color: var(--color-muted);
+}
+
+/* Отступ перед кнопкой выхода */
+.profile-info > button:last-child {
+  margin-top: 12px;
+}
+
+.profile-favorites {
+  margin-bottom: 60px;
+}
+
+.profile-favorites h2 {
+  margin: 0 0 20px;
+  color: var(--color-heading);
+}
+
+@media (max-width: 560px) {
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .profile-info {
+    align-items: center;
+  }
+
+  .profile-name-row,
+  .profile-name-form {
+    justify-content: center;
+  }
+}

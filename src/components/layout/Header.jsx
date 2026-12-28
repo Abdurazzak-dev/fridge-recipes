@@ -13,7 +13,7 @@ import { useAuth } from "../../context/AuthContext";
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
 
   return (
     <header className="site-header" id="home">
@@ -40,15 +40,19 @@ export default function Header() {
           <img src={theme === "light" ? moonIcon : sunIcon} alt="" />
         </button>
         {user && (
-          <button
+          <Link
             className="profile-button"
-            type="button"
-            onClick={logout}
-            aria-label={`Log out ${user.name}`}
-            title="Log out"
+            to="/profile"
+            aria-label="Your profile"
           >
-            <span className="profile-avatar">{user.name[0].toUpperCase()}</span>
-          </button>
+            <span className="profile-avatar">
+              {user.photo ? (
+                <img src={user.photo} alt="" />
+              ) : (
+                user.name[0].toUpperCase()
+              )}
+            </span>
+          </Link>
         )}
       </div>
     </header>

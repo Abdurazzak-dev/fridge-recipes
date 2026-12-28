@@ -1,6 +1,6 @@
 import Button from "../components/ui/Button";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./RegisterPage.css";
 import { useAuth } from "../context/AuthContext";
 
@@ -35,7 +35,7 @@ export default function RegisterPage() {
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { register } = useAuth();
   const location = useLocation();
 
   const from = location.state?.from ?? "/recipes";
@@ -63,7 +63,19 @@ export default function RegisterPage() {
 
     if (Object.keys(nextErrors).length > 0) return;
 
-    login({ name: form.name.trim(), email: form.email.trim() });
+    const ok = register({
+      name: form.name.trim(),
+      email: form.email.trim().toLowerCase(),
+      password: form.password,
+      level: form.level,
+      about: form.about.trim(),
+    });
+
+    if (!ok) {
+      setErrors({ email: "This email is already registered" });
+      return;
+    }
+
     setSent(true);
   }
 
@@ -179,6 +191,12 @@ export default function RegisterPage() {
           </Button>
         </div>
       </form>
+      <p className="register-switch">
+        Already have an account?{" "}
+        <Link to="/login" state={location.state}>
+          Log in
+        </Link>
+      </p>
     </div>
   );
 }
