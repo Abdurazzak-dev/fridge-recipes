@@ -29,7 +29,7 @@ export default function HeroSlider() {
   };
 
   return (
-    <section className="hero-slider" aria-label="Featured recipes">
+    <section className="hero-slider" aria-label="Featured">
       <HeroSlide slide={slides[activeSlide]} />
       <SliderControls
         onPrevious={() => showSlide(-1)}
